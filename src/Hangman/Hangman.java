@@ -10,22 +10,45 @@ public class Hangman {
         System.out.println("HANGMAN");
 
         String[] words = {"python", "java", "javascript", "kotlin"};
-
         String secretWord = words[random.nextInt(words.length)];
 
-        String hint = secretWord.substring(0, 2);
-        for (int i = 2; i < secretWord.length(); i++) {
-            hint += "-";
+        char[] guessedWord = new char[secretWord.length()];
+        for (int i = 0; i < guessedWord.length; i++) {
+            guessedWord[i] = '-';
         }
 
-        System.out.print("Guess the word " + hint + ": > ");
-        String userGuess = scanner.nextLine();
+        int attempts = 8;
+        while (attempts > 0) {
+            System.out.println(guessedWord);
+            System.out.print("Input a letter: > ");
+            String input = scanner.nextLine();
 
-        if (userGuess.equalsIgnoreCase(secretWord)) {
-            System.out.println("You survived!");
-        } else {
-            System.out.println("You lost!");
+
+            if (input.isEmpty()) continue;
+
+            char letter = input.charAt(0);
+
+            boolean found = false;
+            for (int i = 0; i < secretWord.length(); i++) {
+                if (secretWord.charAt(i) == letter) {
+                    guessedWord[i] = letter;
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("That letter doesn't appear in the word");
+            }
+
+            attempts--;
+
+            if (String.valueOf(guessedWord).equals(secretWord)) {
+                System.out.println(guessedWord);
+            }
         }
+
+        System.out.println("Thanks for playing!");
+        System.out.println("We'll see how well you did in the next stage");
 
         scanner.close();
     }
