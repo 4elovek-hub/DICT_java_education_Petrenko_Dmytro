@@ -13,7 +13,12 @@ public class Hangman {
 
         String secretWord = words[random.nextInt(words.length)];
 
-        System.out.print("Guess the word: > ");
+        String hint = secretWord.substring(0, 2);
+        for (int i = 2; i < secretWord.length(); i++) {
+            hint += "-";
+        }
+
+        System.out.print("Guess the word " + hint + ": > ");
         String userGuess = scanner.nextLine();
 
         if (userGuess.equalsIgnoreCase(secretWord)) {
