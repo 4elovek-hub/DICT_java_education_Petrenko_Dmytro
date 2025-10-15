@@ -3,22 +3,36 @@ import java.util.Scanner;
 import java.util.Random;
 import java.util.*;
 
+
 public class Hangman {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        Random random = new Random();
-
         System.out.println("HANGMAN");
+        String choice;
 
-        String[] words = {"python", "java", "javascript", "kotlin"};
+        while (true) {
+            System.out.print("Type \"play\" to play the game, \"exit\" to quit: > ");
+            choice = scanner.nextLine();
+
+            if (choice.equals("play")) {
+                playGame(scanner);
+            } else if (choice.equals("exit")) {
+                break;
+            }
+        }
+
+        scanner.close();
+    }
+
+    private static void playGame(Scanner scanner) {
+        String[] words = {"python", "java", "kotlin", "javascript"};
+        Random random = new Random();
         String secretWord = words[random.nextInt(words.length)];
 
         char[] guessedWord = new char[secretWord.length()];
         Arrays.fill(guessedWord, '-');
 
-
         Set<Character> usedLetters = new HashSet<>();
-
         int lives = 8;
 
         while (lives > 0) {
@@ -66,6 +80,7 @@ public class Hangman {
             }
 
             if (String.valueOf(guessedWord).equals(secretWord)) {
+                System.out.println(guessedWord);
                 System.out.println("You guessed the word " + secretWord + "!");
                 System.out.println("You survived!");
                 return;
@@ -73,6 +88,5 @@ public class Hangman {
         }
 
         System.out.println("You lost!");
-        scanner.close();
     }
 }
